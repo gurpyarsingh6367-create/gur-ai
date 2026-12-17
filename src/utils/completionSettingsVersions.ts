@@ -22,11 +22,11 @@ export const CURRENT_COMPLETION_SETTINGS_VERSION = 4;
 export const defaultCompletionParams: CompletionParams = {
   // App-specific properties
   version: CURRENT_COMPLETION_SETTINGS_VERSION, // Schema version for migrations
-  include_thinking_in_context: true, // Whether to include thinking parts in the context sent to the model
+  include_thinking_in_context: false, // Whether to include thinking parts in the context sent to the model
 
   // llama.rn API properties
   prompt: '',
-  n_predict: -1, // The maximum number of tokens to predict when generating text. -1 = unlimited (until EOS).
+  n_predict: 512, // The maximum number of tokens to predict when generating text. -1 = unlimited (until EOS).
   temperature: 0.7, // The randomness of the generated text.
   top_k: 40, // Limit the next token selection to the K most probable tokens.
   top_p: 0.95, // Limit the next token selection to a subset of tokens with a cumulative probability above a threshold P.
@@ -34,8 +34,8 @@ export const defaultCompletionParams: CompletionParams = {
   xtc_threshold: 0.1, // Sets a minimum probability threshold for tokens to be removed.
   xtc_probability: 0.0, // Sets the chance for token removal (checked once on sampler start)
   typical_p: 1.0, // Enable locally typical sampling with parameter p. Default: `1.0`, which is disabled.
-  penalty_last_n: 64, // Last n tokens to consider for penalizing repetition. Default: `64`, where `0` or a negative value is disabled.
-  penalty_repeat: 1.0, // Control the repetition of token sequences in the generated text.
+  penalty_last_n: 128, // Last n tokens to consider for penalizing repetition. Default: `64`, where `0` or a negative value is disabled.
+  penalty_repeat: 1.15, // Control the repetition of token sequences in the generated text.
   penalty_freq: 0.0, // Repeat alpha frequency penalty. Default: `0.0`, which is disabled.
   penalty_present: 0.0, // Repeat alpha presence penalty. Default: `0.0`, which is disabled.
   mirostat: 0, //Enable Mirostat sampling, controlling perplexity during text generation. Default: `0`, where `0` is disabled, `1` is Mirostat, and `2` is Mirostat 2.0.
@@ -45,7 +45,7 @@ export const defaultCompletionParams: CompletionParams = {
   n_probs: 0, // If greater than 0, the response also contains the probabilities of top N tokens for each generated token given the sampling settings.
   stop: ['</s>'],
   jinja: true, // Whether to use Jinja templating for chat formatting
-  enable_thinking: true, // Whether to enable thinking mode for compatible models
+  enable_thinking: false, // Whether to enable thinking mode for compatible models
   // emit_partial_completion: true, // This is not used in the current version of llama.rn
 };
 

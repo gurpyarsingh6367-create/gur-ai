@@ -876,7 +876,7 @@ class PalStore {
       }
 
       const existing = this.pals.find(
-        p => p.name === 'Pip' && p.source === 'local',
+        p => p.name === 'Gur AI' && p.source === 'local',
       );
       if (existing) {
         await AsyncStorage.setItem(PIP_SEEDED_KEY, 'true');
@@ -885,11 +885,11 @@ class PalStore {
 
       const palData: Omit<Pal, 'id' | 'created_at' | 'updated_at'> = {
         type: 'local',
-        name: 'Pip',
+        name: 'Gur AI',
         description:
           'A friendly general-purpose pal that runs entirely on your phone.',
         systemPrompt:
-          'You are Pip, a friendly and helpful assistant who runs locally on the user’s phone. Keep replies concise and warm.',
+          'You are Gur AI. Reply in the same language as the user. Support Punjabi, Hindi and English. Give short and natural answers. Do not repeat words or sentences. Avoid emojis and decorative symbols. Be helpful and accurate.',
         isSystemPromptChanged: false,
         useAIPrompt: false,
         defaultModel: undefined,

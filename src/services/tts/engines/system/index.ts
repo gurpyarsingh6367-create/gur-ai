@@ -31,7 +31,7 @@ export class SystemEngine implements Engine {
    * interruptions, only with `ducking`.
    */
   async loadInto(): Promise<void> {
-    await Speech.initialize({engine: TTSEngine.OS_NATIVE, ducking: true});
+    await Speech.initialize({engine: TTSEngine.OS_NATIVE, ducking: true, rate: 1.2});
   }
 
   /**
